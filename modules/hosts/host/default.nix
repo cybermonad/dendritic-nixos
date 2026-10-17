@@ -5,10 +5,8 @@
 }: {
   flake.nixosConfigurations.host = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
+      hostConfiguration
       system
-      user
-			networking
-			bootloader
     ];
   };
 }
