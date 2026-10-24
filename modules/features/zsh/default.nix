@@ -20,13 +20,16 @@
   });
   perSystem = {
     pkgs,
+    unstablePkgs,
+    inputs',
     lib,
     ...
   }: {
     packages.zsh = inputs.wrappers.wrappers.zsh.wrap {
       inherit pkgs;
       zshAliases = {
-        some = lib.getExe pkgs.vim;
+        some = lib.getExe unstablePkgs.vim;
+        v = lib.getExe inputs'.nvim.packages.default;
         ff = lib.getExe pkgs.fastfetch;
         cat = lib.getExe pkgs.bat;
       };
