@@ -11,6 +11,9 @@
       newHostConfiguration
       system
 			zsh
+			({...}: {
+			enableHighlighting = true;
+			})
     ];
   };
 }
