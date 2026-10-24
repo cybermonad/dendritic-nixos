@@ -10,10 +10,15 @@
     modules = with self.nixosModules; [
       newHostConfiguration
       system
-			zsh
-			({...}: {
-			enableHighlighting = true;
-			})
+      zsh
+
+      # Change config options in this object
+      # This can be done per-host with different options,
+      # allowing for smaller changes to modules' functionality
+      # Without having to create a whole new module
+      ({...}: {
+        enableHighlighting = true;
+      })
     ];
   };
 }
