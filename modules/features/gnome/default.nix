@@ -6,7 +6,7 @@
   flake.nixosModules."gnome" = moduleWithSystem (
     {pkgs, ...}: let
       modules = with self.nixosModules; [
-        gnomeNoDefaultPkgs
+        gnomeLessDefaultPkgs
       ];
     in {
       services = {
