@@ -1,18 +1,40 @@
-{...}: {
-  # Define flake part nixosModule "user"
-  flake.nixosModules.user = {...}: {
-    # Normal nix code
-    # Define user called user01
-    users.users.user01 = {
-      # Make not root explicitly (prevents permission issues)
+{
+  moduleWithSystem,
+  inputs,
+  ...
+}: {
+  flake.nixosModules."userLain" = moduleWithSystem ({pkgs, ...}: {
+    users.users."lain" = {
       isNormalUser = true;
-      # Password for vm
       initialPassword = "password";
-      # Allow use of sudo with password
+
       extraGroups = [
-        "root"
+        "networkmanager"
         "wheel"
       ];
     };
-  };
+
+    hjem = {
+      extraModules = [inputs.hjem-impure.hjemModules.default];
+      users = {
+        lain = {
+          impure.enable = true;
+          directory = "/home/lain";
+          files = {
+            ".dotfiles/bar" = {
+              type = "copy";
+              enable = false;
+              source = pkgs.writeTextFile {
+                name = "file-foo";
+                text = ''
+                  file contents
+                  new contents
+                '';
+              };
+            };
+          };
+        };
+      };
+    };
+  });
 }

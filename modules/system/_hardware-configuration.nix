@@ -12,44 +12,38 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd.availableKernelModules = [
-    "nvme"
-    "xhci_pci"
-    "ahci"
-    "usbhid"
-    "usb_storage"
-    "sd_mod"
-  ];
+  boot.initrd.availableKernelModules = ["xhci_pci" "nvme" "usbhid" "usb_storage" "sd_mod" "rtsx_pci_sdmmc"];
   boot.initrd.kernelModules = [];
-  boot.kernelModules = ["kvm-amd"];
+  boot.kernelModules = ["kvm-intel"];
   boot.extraModulePackages = [];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/7e9a351d-22a4-44dc-a29e-317a8bf5d346";
-    fsType = "ext4";
+    device = "/dev/mapper/luks-53cd2f48-d468-4a31-bfc5-a5659179efe1";
+    fsType = "btrfs";
   };
 
-  fileSystems."/home/user01/Tank" = {
-    device = "/dev/disk/by-uuid/26739c9c-da0a-4fc3-9958-cb2d4a4eff13";
-    fsType = "ext4";
-    options = [
-      "defaults"
-      "user"
-      "rw"
-      "exec"
-    ];
+  boot.initrd.luks.devices."luks-53cd2f48-d468-4a31-bfc5-a5659179efe1".device = "/dev/disk/by-uuid/53cd2f48-d468-4a31-bfc5-a5659179efe1";
+
+  fileSystems."/home" = {
+    device = "/dev/mapper/luks-53cd2f48-d468-4a31-bfc5-a5659179efe1";
+    fsType = "btrfs";
+    options = ["subvol=home"];
   };
+
+  fileSystems."/nix" = {
+    device = "/dev/mapper/luks-53cd2f48-d468-4a31-bfc5-a5659179efe1";
+    fsType = "btrfs";
+    options = ["subvol=nix"];
+  };
+
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/7A34-CD26";
+    device = "/dev/disk/by-uuid/71CC-D950";
     fsType = "vfat";
-    options = [
-      "fmask=0077"
-      "dmask=0077"
-    ];
+    options = ["fmask=0077" "dmask=0077"];
   };
 
   swapDevices = [];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
