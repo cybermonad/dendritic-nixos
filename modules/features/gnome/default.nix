@@ -36,7 +36,7 @@
 
         systemPackages = with pkgs; [
           dconf-editor
-          # gnome-extension-manager
+          gnome-extension-manager
           gnome-tweaks
           adwaita-qt
           qadwaitadecorations

@@ -26,6 +26,7 @@
       fastfetch
       obsidian
       unstable.oh-my-posh # stable version has no yash support
+      chatbox
     ];
 
     programs.obs-studio.enable = true;

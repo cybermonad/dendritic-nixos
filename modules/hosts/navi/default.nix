@@ -10,6 +10,7 @@
       system
       sound
       kanata
+      wayscriber
       gnome
       inputs.hjem.nixosModules.default
     ];

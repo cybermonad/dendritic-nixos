@@ -20,7 +20,6 @@
         gnome-disk-utility
         gnome-text-editor
         gnome-console
-        gnome-shell-extensions # the default extensions app
         gnome-control-center # the default settings app
 
         # non-obvious default gnome packages
