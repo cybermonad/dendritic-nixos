@@ -6,7 +6,7 @@
   flake.nixosConfigurations."navi" = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       naviConfiguration
-      experimentalFeatures
+      enableFlakesCommands
       system
       sound
       kanata

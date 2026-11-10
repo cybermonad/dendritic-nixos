@@ -1,6 +1,7 @@
 {moduleWithSystem, ...}: {
   flake.nixosModules."gnomeNoDefaultPkgs" = moduleWithSystem (
     {pkgs, ...}: {
+      #completely disable all default gnome packages
       environment.gnome.excludePackages = with pkgs; [
         gnome-tour
         gnome-user-docs
@@ -19,6 +20,8 @@
         gnome-disk-utility
         gnome-text-editor
         gnome-console
+        gnome-shell-extensions # the default extensions app
+        gnome-control-center # the default settings app
 
         # non-obvious default gnome packages
         simple-scan # document scanner

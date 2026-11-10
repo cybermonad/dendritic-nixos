@@ -25,6 +25,7 @@
       spotify
       fastfetch
       obsidian
+      unstable.oh-my-posh # stable version has no yash support
     ];
 
     programs.obs-studio.enable = true;

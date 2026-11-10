@@ -6,7 +6,7 @@
   flake.nixosModules."gnome" = moduleWithSystem (
     {pkgs, ...}: let
       modules = with self.nixosModules; [
-        gnomeLessDefaultPkgs
+        gnomeNoDefaultPkgs # import this module to start with a clean slate
       ];
     in {
       services = {
@@ -36,11 +36,17 @@
 
         systemPackages = with pkgs; [
           dconf-editor
-          gnome-extension-manager
+          # gnome-extension-manager
           gnome-tweaks
           adwaita-qt
           qadwaitadecorations
           qadwaitadecorations-qt6
+
+          gnome-control-center
+
+          # papers
+          # decibels
+          # showtime
         ];
       };
 
