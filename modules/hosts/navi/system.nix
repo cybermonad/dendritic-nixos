@@ -2,12 +2,16 @@
   flake.nixosModules."naviConfiguration" = moduleWithSystem ({pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       git
+      unstable.kelivo # AI chat app, not available in stable
+      cmatrix
       firefox
       vscodium
+      exiftool # metadata extraction tool
       crosspipe
       neovim
       qbittorrent
       tree-sitter
+      steam-run
       ayugram-desktop
       zathura
       tmux
@@ -16,7 +20,7 @@
       stow
       yash
       runapp
-      alejandra
+      alejandra # nix language formatter
       mpv
       aria2
       pavucontrol
@@ -26,18 +30,25 @@
       fastfetch
       obsidian
       unstable.oh-my-posh # stable version has no yash support
-      chatbox
+      trash-cli
     ];
 
     programs.obs-studio.enable = true;
 
+    programs.appimage = {
+      enable = true;
+      binfmt = true;
+    };
+
     time.timeZone = "Asia/Bishkek";
 
-    i18n.defaultLocale = "en_US.UTF-8";
-
     fonts.packages = with pkgs; [
+      nerd-fonts.ubuntu
       nerd-fonts.ubuntu-sans
+      nerd-fonts.ubuntu-mono
     ];
+
+    i18n.defaultLocale = "en_US.UTF-8";
 
     i18n.extraLocaleSettings = {
       LC_ADDRESS = "en_US.UTF-8";

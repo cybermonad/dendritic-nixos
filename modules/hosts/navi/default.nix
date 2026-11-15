@@ -12,6 +12,8 @@
       kanata
       wayscriber
       gnome
+      # inputs.disko.nixosModules.disko
+      # inputs.preservation.nixosModules.default
       inputs.hjem.nixosModules.default
     ];
   };

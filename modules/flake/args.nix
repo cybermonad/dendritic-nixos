@@ -6,7 +6,11 @@
       pkgs = let
         config = {
           allowUnfree = true;
-          # permittedInsecurePackages = [];
+
+          permittedInsecurePackages = [
+            "electron-40.10.5"
+            "pnpm-10.29.2"
+          ];
         };
 
         overlayUnstable = final: prev: {
@@ -20,6 +24,7 @@
 
           overlays = [
             overlayUnstable
+            inputs.helium-flake.overlays.default
           ];
         };
     };
